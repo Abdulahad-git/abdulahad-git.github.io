@@ -54,11 +54,11 @@ export function AboutSkillsExperience({ onOpenProject }: AboutSkillsExperiencePr
                 <div className="relative w-full h-full rounded-full overflow-hidden bg-[#efeded] border border-[#E8E8E8]">
                   {!portraitError ? (
                     <img
-                      src={`${import.meta.env.BASE_URL}src/assets/images/about_editorial_portrait_1795926558522.jpg`}
-                      alt={`Editorial portrait of ${SITE.name}, ${SITE.role}`}
+                      src={`${import.meta.env.BASE_URL}assets/aistudio/file_0000000082a88211b5fbca03822fc511_f44e1f52.png`}
+                      alt={`Portrait of ${SITE.name}, ${SITE.role}`}
                       referrerPolicy="no-referrer"
                       onError={() => setPortraitError(true)}
-                      className="w-full h-full object-cover grayscale-filter"
+                      className="w-full h-full object-cover object-center grayscale-filter"
                     />
                   ) : (
                     <div className="w-full h-full flex flex-col items-center justify-center text-center p-6 bg-[#efeded]">
