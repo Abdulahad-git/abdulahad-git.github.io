@@ -65,7 +65,7 @@ export const SITE = {
     keyStatement:
       'I build the whole product, from the interface people click to the server that decides what they pay.',
     paragraphs: [
-      "I'm a full-stack engineer with 2.5+ years of production experience across React.js, Node.js, Express.js and MongoDB. I've worked on subscription platforms, ticket-booking portals, billing systems for a retail business and real-time monitoring dashboards.",
+      "I'm a full-stack engineer with 2.5+ years of production experience across React.js, Node.js, Express.js and MongoDB. I've worked on subscription platforms, ticket-booking portals, drive-thru healthcare platforms and real-time monitoring dashboards.",
       "I like moving business logic to where it belongs—from server-side pricing and validation to AI-powered automation and clean REST APIs—then deploying it reliably with Docker, Nginx and AWS. Outside of work, I'm pursuing my MCA to deepen my computer science foundations.",
     ],
     facts: {
@@ -101,7 +101,7 @@ export const SITE = {
       number: '03',
       title: 'Real-time Systems',
       description:
-        'Live dashboards and video-streaming workflows with Socket.IO, WebRTC, RTSP and MediaMTX.',
+        'Live dashboards and video-streaming workflows with Socket.IO, WebRTC, RTSP and MediaMTX, including camera-triggered access control.',
       icon: 'realtime',
     },
     {

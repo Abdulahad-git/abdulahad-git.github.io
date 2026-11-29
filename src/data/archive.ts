@@ -20,6 +20,7 @@ export interface ArchiveItem {
   stack: string;
   projectSlug?: string;
   url?: string;
+  confidential?: boolean;
   summary: string;
 }
 
@@ -30,5 +31,6 @@ export const ARCHIVE_ITEMS: ArchiveItem[] = PROJECTS.map((project) => ({
   stack: project.stack.join(' · '),
   projectSlug: project.slug,
   url: project.links?.[0]?.url || project.liveUrl || project.githubUrl || undefined,
+  confidential: project.confidential,
   summary: project.summary,
 }));

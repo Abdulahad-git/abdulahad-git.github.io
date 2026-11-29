@@ -26,6 +26,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
       'GraphQL',
       'Socket.IO',
       'WebRTC',
+      'Role-based access control (RBAC)',
     ],
   },
   {
@@ -52,7 +53,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
   {
     category: 'AI & Integrations',
-    items: ['Claude API', 'Google Workspace API'],
+    items: ['Claude API', 'Google Workspace API', 'ANPR / QR camera integration'],
   },
   {
     category: 'Core Engineering',

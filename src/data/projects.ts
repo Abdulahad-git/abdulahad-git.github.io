@@ -36,9 +36,17 @@ export interface ProjectItem {
   requiresLogin?: boolean;
   liveNote?: string;
   githubUrl: string;
+  confidential?: boolean;
+  confidentialNote?: string;
 }
 
 const crmImages = projectImagesManifest['sieora-crm'] ?? {
+  cover: null,
+  gallery: [],
+  all: [],
+};
+
+const visaMedicalImages = projectImagesManifest['visa-medical'] ?? {
   cover: null,
   gallery: [],
   all: [],
@@ -92,6 +100,48 @@ export const PROJECTS: ProjectItem[] = [
     requiresLogin: true, // TODO: set to false if login is not required publicly
     liveNote: 'Login required', // TODO: update or clear if login note changes
     githubUrl: '', // Private company repository — hidden
+  },
+  {
+    slug: 'drive-thru-visa-medical-test',
+    title: 'Drive-Thru Visa Medical Test Platform',
+    year: '', // TODO: confirm
+    role: 'Full Stack Engineer (booking site and management web app)',
+    client: '', // TODO: confirm (Sieora or another), do not name the end client
+    stack: [
+      'React.js',
+      'Node.js',
+      'Express.js',
+      'MongoDB',
+      'Socket.IO',
+      // TODO: confirm the real stack for this project, plus how ANPR and QR integration was done
+    ],
+    tags: ['Healthcare', 'Booking', 'Real-time', 'Access Control'],
+    summary:
+      'A drive-thru medical testing service for visa applicants: an online booking site, plus a management web app for bookings, payments, slots and audit logs, connected to number-plate and QR cameras that open the entry barrier in real time for valid bookings.',
+    challenge:
+      'Applicants needed to book and pay for a medical test online and then be processed quickly in a drive-thru flow. Staff with different responsibilities needed controlled access to the same system, and the entry barrier had to open only for valid bookings, without manual checks.',
+    solution: [
+      'Built the public booking site where applicants book a slot and pay online.',
+      'Built the management web app to handle bookings, payments, time slots and audit logs, as a multi-user system with Nurse, Typist, Admin and Manager roles, plus custom role management so permissions can be tailored for each role.',
+      'Worked with ANPR (number-plate recognition) and QR cameras to verify arrivals, and used Socket.IO for real-time updates so the barrier opens instantly for valid bookings.',
+      'Added audit logs so changes and actions across the system are traceable.',
+    ],
+    results: [
+      'Online booking and payment for medical test appointments',
+      'Role-based access for nurses, typists, admins and managers, with custom roles',
+      'Real-time barrier opening for valid bookings using ANPR and QR cameras',
+      'Audit trail across the system',
+      // TODO: add real numbers if I have them (daily bookings, processing time)
+    ],
+    // TODO: confirm prefix if renaming screenshots in /public/projects/visa-medical/ to "visa-*"
+    screenshot: visaMedicalImages.cover ? visaMedicalImages.cover.path : '',
+    coverImage: visaMedicalImages.cover,
+    images: visaMedicalImages.all,
+    galleryMode: 'all',
+    liveUrl: '',
+    githubUrl: '',
+    confidential: true,
+    confidentialNote: "Confidential project. Production access and links can't be shared.",
   },
   {
     slug: 'tentovision-subscription-platform',
@@ -181,27 +231,6 @@ export const PROJECTS: ProjectItem[] = [
     ],
     liveUrl: 'https://tickets.grsfantasypark.com/',
     githubUrl: '', // Private repository — hidden
-  },
-  {
-    slug: 'jewellery-manufacturing-billing-system',
-    title: 'Jewellery Manufacturing & Billing System',
-    year: '2024',
-    role: 'Full Stack Engineer',
-    stack: ['React.js', 'Node.js', 'Express.js', 'MongoDB'],
-    tags: ['Billing', 'Inventory', 'Business app'],
-    summary:
-      'A full-stack system for a retail jewellery manufacturer covering billing, products, customers and inventory.',
-    challenge:
-      'Day-to-day billing, stock and customer records needed to live in one reliable system.',
-    solution:
-      'Built responsive React.js interfaces for daily operations, plus REST APIs and MongoDB operations for billing, inventory, product records and transaction processing.',
-    results: [
-      'One system for billing, inventory and customers',
-      'Responsive interface for everyday use',
-    ],
-    screenshot: '', // TODO: replace screenshots
-    liveUrl: '', // TODO: replace
-    githubUrl: '', // TODO: replace
   },
   {
     slug: 'employee-screen-monitoring',

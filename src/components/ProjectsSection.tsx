@@ -12,9 +12,9 @@ const FILTER_TAGS = [
   'All',
   'CRM',
   'AI Automation',
+  'Healthcare',
   'Subscriptions',
   'Payments',
-  'Business app',
   'Desktop app',
 ] as const;
 type FilterTag = (typeof FILTER_TAGS)[number];
@@ -152,13 +152,15 @@ function ProjectCardPreview({
             >
               0{index + 1} · {project.tags[0]}
             </span>
-            <span
-              className={`font-sans text-[11px] tracking-[0.08em] uppercase tabular-nums ${
-                isDarkVariant ? 'text-neutral-400' : 'text-[#6B6B6B]'
-              }`}
-            >
-              {project.year}
-            </span>
+            {project.year && (
+              <span
+                className={`font-sans text-[11px] tracking-[0.08em] uppercase tabular-nums ${
+                  isDarkVariant ? 'text-neutral-400' : 'text-[#6B6B6B]'
+                }`}
+              >
+                {project.year}
+              </span>
+            )}
           </div>
 
           <div className="my-auto space-y-3">
@@ -431,7 +433,7 @@ export function ProjectsSection({
 
           <p className="text-sm text-[#6B6B6B] max-w-xs mt-4 md:mt-0 font-sans leading-relaxed">
             Production web and desktop applications spanning AI-assisted CRM,
-            subscriptions, ticketing, retail billing and activity monitoring.
+            subscriptions, ticketing, healthcare &amp; medical services and activity monitoring.
           </p>
         </div>
 
@@ -491,13 +493,20 @@ export function ProjectsSection({
                   <h3 className="font-editorial text-2xl font-normal text-[#0A0A0A] group-hover:text-[#F24E2B] group-hover:underline underline-offset-8 transition-all">
                     {project.title}
                   </h3>
-                  <span className="text-xs sm:text-sm font-sans text-[#6B6B6B] tracking-tight tabular-nums whitespace-nowrap shrink-0">
-                    {project.year}
-                  </span>
+                  {project.year && (
+                    <span className="text-xs sm:text-sm font-sans text-[#6B6B6B] tracking-tight tabular-nums whitespace-nowrap shrink-0">
+                      {project.year}
+                    </span>
+                  )}
                 </div>
 
                 {/* Clean unboxed typographic metadata */}
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#6B6B6B] font-sans">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 text-xs text-[#6B6B6B] font-sans">
+                  {project.confidential && (
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full border border-[#E8E8E8] bg-white text-[11px] font-medium text-[#6B6B6B]">
+                      Confidential
+                    </span>
+                  )}
                   <span>{project.tags.join(' · ')}</span>
                   <span aria-hidden="true">/</span>
                   <span>{project.stack.join(' · ')}</span>
@@ -529,7 +538,7 @@ export function ProjectsSection({
                   <div className="text-[11px] font-sans text-[#6B6B6B] uppercase tracking-[0.1em] mb-2 tabular-nums">
                     {selectedProject.role}
                     {selectedProject.client ? ` · ${selectedProject.client}` : ''}
-                    {` · ${selectedProject.year}`}
+                    {selectedProject.year ? ` · ${selectedProject.year}` : ''}
                   </div>
                   <h3
                     id="case-study-title"
@@ -684,74 +693,81 @@ export function ProjectsSection({
                   {selectedProject.stack.join(' · ')}
                 </div>
 
-                {((selectedProject.links && selectedProject.links.length > 0) ||
-                  selectedProject.liveUrl ||
-                  selectedProject.githubUrl) && (
-                  <div className="flex flex-wrap items-center gap-3">
-                    {selectedProject.links && selectedProject.links.length > 0 ? (
-                      selectedProject.links
-                        .filter((link) => Boolean(link.url))
-                        .map((link, linkIdx) => (
-                          <div key={link.url} className="flex items-center gap-2">
-                            <a
-                              href={link.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className={`inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-xs font-semibold transition-colors ${
-                                linkIdx === 0
-                                  ? 'bg-[#F24E2B] text-white hover:bg-[#D93E1D]'
-                                  : 'border border-[#0A0A0A] bg-white text-[#0A0A0A] hover:bg-[#0A0A0A] hover:text-white'
-                              }`}
-                            >
-                              <span>{link.label}</span>
-                            </a>
-                            {link.note && (
-                              <span className="text-[11px] font-sans text-[#6B6B6B]">
-                                {link.note}
-                              </span>
-                            )}
-                          </div>
-                        ))
-                    ) : (
-                      <>
-                        {selectedProject.liveUrl && (
-                          <div className="flex items-center gap-2.5">
-                            <a
-                              href={selectedProject.liveUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#F24E2B] text-white text-xs font-semibold hover:bg-[#D93E1D] transition-colors"
-                            >
-                              <span>
-                                {selectedProject.requiresLogin
-                                  ? 'Live app'
-                                  : 'Visit Live Site'}
-                              </span>
-                              <ArrowUpRight className="w-3.5 h-3.5" />
-                            </a>
-                            {selectedProject.requiresLogin &&
-                              selectedProject.liveNote && (
+                {selectedProject.confidential ? (
+                  <span className="text-xs font-sans text-[#6B6B6B]">
+                    {selectedProject.confidentialNote ||
+                      "Confidential project. Production access and links can't be shared."}
+                  </span>
+                ) : (
+                  ((selectedProject.links && selectedProject.links.length > 0) ||
+                    selectedProject.liveUrl ||
+                    selectedProject.githubUrl) && (
+                    <div className="flex flex-wrap items-center gap-3">
+                      {selectedProject.links && selectedProject.links.length > 0 ? (
+                        selectedProject.links
+                          .filter((link) => Boolean(link.url))
+                          .map((link, linkIdx) => (
+                            <div key={link.url} className="flex items-center gap-2">
+                              <a
+                                href={link.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className={`inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-xs font-semibold transition-colors ${
+                                  linkIdx === 0
+                                    ? 'bg-[#F24E2B] text-white hover:bg-[#D93E1D]'
+                                    : 'border border-[#0A0A0A] bg-white text-[#0A0A0A] hover:bg-[#0A0A0A] hover:text-white'
+                                }`}
+                              >
+                                <span>{link.label}</span>
+                              </a>
+                              {link.note && (
                                 <span className="text-[11px] font-sans text-[#6B6B6B]">
-                                  {selectedProject.liveNote}
+                                  {link.note}
                                 </span>
                               )}
-                          </div>
-                        )}
-                      </>
-                    )}
+                            </div>
+                          ))
+                      ) : (
+                        <>
+                          {selectedProject.liveUrl && (
+                            <div className="flex items-center gap-2.5">
+                              <a
+                                href={selectedProject.liveUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#F24E2B] text-white text-xs font-semibold hover:bg-[#D93E1D] transition-colors"
+                              >
+                                <span>
+                                  {selectedProject.requiresLogin
+                                    ? 'Live app'
+                                    : 'Visit Live Site'}
+                                </span>
+                                <ArrowUpRight className="w-3.5 h-3.5" />
+                              </a>
+                              {selectedProject.requiresLogin &&
+                                selectedProject.liveNote && (
+                                  <span className="text-[11px] font-sans text-[#6B6B6B]">
+                                    {selectedProject.liveNote}
+                                  </span>
+                                )}
+                            </div>
+                          )}
+                        </>
+                      )}
 
-                    {selectedProject.githubUrl && (
-                      <a
-                        href={selectedProject.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#0A0A0A] text-white text-xs font-semibold hover:bg-neutral-800 transition-colors"
-                      >
-                        <span>Source Code</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" />
-                      </a>
-                    )}
-                  </div>
+                      {selectedProject.githubUrl && (
+                        <a
+                          href={selectedProject.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#0A0A0A] text-white text-xs font-semibold hover:bg-neutral-800 transition-colors"
+                        >
+                          <span>Source Code</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </a>
+                      )}
+                    </div>
+                  )
                 )}
               </div>
 

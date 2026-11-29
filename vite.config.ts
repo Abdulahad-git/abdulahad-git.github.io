@@ -31,6 +31,21 @@ const CAPTION_KEYWORDS = [
   'park',
   'food',
   'beverages',
+  'slots',
+  'slot',
+  'roles',
+  'role',
+  'flow',
+  'audit',
+  'bookings',
+  'bays',
+  'bay',
+  'access',
+  'payment',
+  'anpr',
+  'qr',
+  'portal',
+  'review',
 ];
 
 const IMAGE_EXTENSIONS = new Set(['.png', '.jpg', '.jpeg', '.webp', '.avif', '.gif']);
@@ -39,6 +54,7 @@ const PROJECT_ALT_LABELS: Record<string, string> = {
   'sieora-crm': 'CRM',
   tentovision: 'TentoVision',
   'grs-ticketing': 'GRS Ticketing',
+  'visa-medical': 'Drive-Thru Medical Test Platform',
 };
 
 function readImageDimensions(filePath: string): {width: number; height: number} {
@@ -73,10 +89,10 @@ function buildProjectCaption(filename: string, index: number, projectLabel: stri
   const hasKeyword = CAPTION_KEYWORDS.some((kw) => lower.includes(kw));
 
   if (hasKeyword) {
-    // Strip trailing short hash if present (e.g. _2d8e9369) and leading "crm-" / "tento-" / "grs-" prefix
+    // Strip trailing short hash if present (e.g. _2d8e9369) and leading project prefix
     const cleaned = baseName
       .replace(/_[a-f0-9]{6,}$/i, '')
-      .replace(/^(crm|tento|grs)[-_]?/i, '')
+      .replace(/^(crm|tento|grs|visa)[-_]?/i, '')
       .replace(/[-_]+/g, ' ')
       .trim();
 
@@ -151,11 +167,14 @@ function projectImagesManifestPlugin(): Plugin {
             };
           });
 
-          const coverMatchIdx = items.findIndex((item) => {
-            const lower = item.filename.toLowerCase();
-            return lower.includes('booking') || lower.includes('dashboard');
-          });
-          const coverIdx = coverMatchIdx >= 0 ? coverMatchIdx : 0;
+          const bookingIdx = items.findIndex((item) =>
+            item.filename.toLowerCase().includes('booking'),
+          );
+          const dashboardIdx = items.findIndex((item) =>
+            item.filename.toLowerCase().includes('dashboard'),
+          );
+          const coverIdx =
+            bookingIdx >= 0 ? bookingIdx : dashboardIdx >= 0 ? dashboardIdx : 0;
           const cover = items.length > 0 ? items[coverIdx] : null;
           const gallery = items.filter((_, idx) => idx !== coverIdx);
 

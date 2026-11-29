@@ -365,7 +365,7 @@ export function ServicesArchiveContact({
                     className="group transition-colors duration-200 hover:bg-neutral-100/80 cursor-pointer focus-visible:outline-none focus-visible:bg-neutral-100"
                   >
                     <td className="py-5 font-sans text-xs text-neutral-500 tabular-nums whitespace-nowrap pr-4">
-                      {item.year}
+                      {item.year || '—'}
                     </td>
                     <td className="py-5 font-editorial text-lg sm:text-xl text-[#0A0A0A] group-hover:text-[#F24E2B] transition-colors pr-4">
                       {item.title}
@@ -373,8 +373,8 @@ export function ServicesArchiveContact({
                     <td className="py-5 font-sans text-xs text-neutral-500 hidden sm:table-cell pr-4">
                       {item.stack}
                     </td>
-                    <td className="py-5 text-right font-sans text-xs text-neutral-400 group-hover:text-[#F24E2B] transition-colors">
-                      ↗
+                    <td className="py-5 text-right font-sans text-xs text-neutral-500 group-hover:text-[#F24E2B] transition-colors whitespace-nowrap">
+                      {item.confidential ? 'Confidential' : '↗'}
                     </td>
                   </tr>
                 ))}
@@ -652,7 +652,7 @@ export function ServicesArchiveContact({
               <div className="flex items-start justify-between gap-4 px-6 sm:px-8 pt-7 pb-5 border-b border-[#E8E8E8]">
                 <div>
                   <div className="text-[11px] font-sans text-[#F24E2B] uppercase tracking-[0.1em] mb-1 tabular-nums">
-                    Project · {selectedArchive.year}
+                    Project{selectedArchive.year ? ` · ${selectedArchive.year}` : ''}
                   </div>
                   <h3
                     id="archive-modal-title"
