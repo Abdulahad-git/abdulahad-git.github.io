@@ -46,6 +46,13 @@ const CAPTION_KEYWORDS = [
   'qr',
   'portal',
   'review',
+  'timer',
+  'main',
+  'settings',
+  'preferences',
+  'focus',
+  'break',
+  'shortcuts',
 ];
 
 const IMAGE_EXTENSIONS = new Set(['.png', '.jpg', '.jpeg', '.webp', '.avif', '.gif']);
@@ -55,6 +62,7 @@ const PROJECT_ALT_LABELS: Record<string, string> = {
   tentovision: 'TentoVision',
   'grs-ticketing': 'GRS Ticketing',
   'visa-medical': 'Drive-Thru Medical Test Platform',
+  pomodoro: 'Pomodoro Desktop App',
 };
 
 function readImageDimensions(filePath: string): {width: number; height: number} {
@@ -92,7 +100,7 @@ function buildProjectCaption(filename: string, index: number, projectLabel: stri
     // Strip trailing short hash if present (e.g. _2d8e9369) and leading project prefix
     const cleaned = baseName
       .replace(/_[a-f0-9]{6,}$/i, '')
-      .replace(/^(crm|tento|grs|visa)[-_]?/i, '')
+      .replace(/^(crm|tento|grs|visa|pomodor[oa])[-_]?/i, '')
       .replace(/[-_]+/g, ' ')
       .trim();
 
@@ -173,8 +181,18 @@ function projectImagesManifestPlugin(): Plugin {
           const dashboardIdx = items.findIndex((item) =>
             item.filename.toLowerCase().includes('dashboard'),
           );
+          const timerMainIdx = items.findIndex((item) => {
+            const lower = item.filename.toLowerCase();
+            return lower.includes('timer') || lower.includes('main');
+          });
           const coverIdx =
-            bookingIdx >= 0 ? bookingIdx : dashboardIdx >= 0 ? dashboardIdx : 0;
+            bookingIdx >= 0
+              ? bookingIdx
+              : dashboardIdx >= 0
+                ? dashboardIdx
+                : timerMainIdx >= 0
+                  ? timerMainIdx
+                  : 0;
           const cover = items.length > 0 ? items[coverIdx] : null;
           const gallery = items.filter((_, idx) => idx !== coverIdx);
 

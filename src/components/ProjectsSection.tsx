@@ -33,6 +33,7 @@ function SoftImage({
   width,
   height,
   eager = false,
+  compact = false,
   className = '',
   containerClassName = '',
   fallbackLabel = 'Preview unavailable',
@@ -42,6 +43,7 @@ function SoftImage({
   width: number;
   height: number;
   eager?: boolean;
+  compact?: boolean;
   className?: string;
   containerClassName?: string;
   fallbackLabel?: string;
@@ -68,7 +70,9 @@ function SoftImage({
 
   return (
     <div
-      className={`w-full aspect-video bg-[#E5E1DA] overflow-hidden relative ${containerClassName}`}
+      className={`w-full aspect-video bg-[#E5E1DA] overflow-hidden relative ${
+        compact ? 'flex items-center justify-center p-4 sm:p-5' : ''
+      } ${containerClassName}`}
     >
       <img
         src={src}
@@ -80,7 +84,11 @@ function SoftImage({
         referrerPolicy="no-referrer"
         onLoad={() => setLoaded(true)}
         onError={() => setErrored(true)}
-        className={`w-full h-full object-contain transition-opacity duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+        className={`${
+          compact
+            ? 'max-w-full max-h-full w-auto h-auto rounded-sm border border-[#E8E8E8]/80 shadow-sm'
+            : 'w-full h-full'
+        } object-contain transition-opacity duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
           loaded ? 'opacity-100' : 'opacity-0'
         } ${className}`}
       />
@@ -119,6 +127,7 @@ function ProjectCardPreview({
           width={project.coverImage?.width || 1920}
           height={project.coverImage?.height || 1080}
           eager
+          compact={Boolean(project.compactMedia)}
           className="transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
           fallbackLabel={project.title}
         />
@@ -376,7 +385,9 @@ export function ProjectsSection({
   const filteredProjects =
     activeTag === 'All'
       ? PROJECTS
-      : PROJECTS.filter((p) => p.tags.includes(activeTag));
+      : PROJECTS.filter((p) =>
+          p.tags.some((t) => t.toLowerCase() === activeTag.toLowerCase()),
+        );
 
   useEffect(() => {
     setLightboxIndex(null);
@@ -433,7 +444,7 @@ export function ProjectsSection({
 
           <p className="text-sm text-[#6B6B6B] max-w-xs mt-4 md:mt-0 font-sans leading-relaxed">
             Production web and desktop applications spanning AI-assisted CRM,
-            subscriptions, ticketing, healthcare &amp; medical services and activity monitoring.
+            subscriptions, ticketing, healthcare &amp; medical services and desktop productivity tools.
           </p>
         </div>
 
@@ -584,6 +595,7 @@ export function ProjectsSection({
                       width={selectedCover.width}
                       height={selectedCover.height}
                       eager
+                      compact={Boolean(selectedProject.compactMedia)}
                       className="transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02]"
                       fallbackLabel={selectedProject.title}
                     />
@@ -637,7 +649,15 @@ export function ProjectsSection({
                   <h4 className="text-[11px] font-sans uppercase tracking-[0.1em] text-[#6B6B6B]">
                     Screenshots ({selectedGallery.length})
                   </h4>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div
+                    className={
+                      selectedProject.compactMedia
+                        ? selectedGallery.length >= 3
+                          ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4'
+                          : 'grid grid-cols-1 gap-4 max-w-md mx-auto'
+                        : 'grid grid-cols-1 sm:grid-cols-2 gap-4'
+                    }
+                  >
                     {selectedGallery.map((img) => {
                       const fullIndex = selectedImages.findIndex(
                         (item) => item.path === img.path,
@@ -659,6 +679,7 @@ export function ProjectsSection({
                               width={img.width}
                               height={img.height}
                               eager={false}
+                              compact={Boolean(selectedProject.compactMedia)}
                               className="transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
                               fallbackLabel={img.caption}
                             />
@@ -699,7 +720,7 @@ export function ProjectsSection({
                       "Confidential project. Production access and links can't be shared."}
                   </span>
                 ) : (
-                  ((selectedProject.links && selectedProject.links.length > 0) ||
+                  (Boolean(selectedProject.links?.some((link) => Boolean(link.url))) ||
                     selectedProject.liveUrl ||
                     selectedProject.githubUrl) && (
                     <div className="flex flex-wrap items-center gap-3">

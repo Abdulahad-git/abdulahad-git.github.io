@@ -38,6 +38,7 @@ export interface ProjectItem {
   githubUrl: string;
   confidential?: boolean;
   confidentialNote?: string;
+  compactMedia?: boolean;
 }
 
 const crmImages = projectImagesManifest['sieora-crm'] ?? {
@@ -61,6 +62,12 @@ const tentoImages = projectImagesManifest['tentovision'] ?? {
 };
 
 const grsImages = projectImagesManifest['grs-ticketing'] ?? {
+  cover: null,
+  gallery: [],
+  all: [],
+};
+
+const pomodoroImages = projectImagesManifest['pomodoro'] ?? {
   cover: null,
   gallery: [],
   all: [],
@@ -235,24 +242,42 @@ export const PROJECTS: ProjectItem[] = [
     githubUrl: '', // Private repository — hidden
   },
   {
-    slug: 'employee-screen-monitoring',
-    title: 'Employee Screen Monitoring Application',
-    year: '2024',
-    role: 'Full Stack Engineer',
-    stack: ['Electron.js', 'React.js', 'Node.js', 'REST APIs'],
-    tags: ['Desktop app', 'Monitoring'],
-    summary:
-      'A desktop application for employee screen monitoring with centralized activity tracking.',
-    challenge:
-      'Activity data from employee machines had to be collected on the desktop and synced to central services.',
-    solution:
-      'Built the desktop app with Electron.js and React.js, implemented desktop-specific features and background workflows, and integrated it with backend services over REST APIs to synchronize monitoring data.',
-    results: [
-      'Centralized activity tracking',
-      'Background workflows running inside the desktop app',
+    slug: 'pomodoro-desktop-app',
+    title: 'Pomodoro Desktop App',
+    year: '', // TODO: confirm
+    role: 'Developer (designed and built solo)',
+    stack: [
+      'Electron.js',
+      // TODO: add the UI layer if used (for example React.js, HTML/CSS/JavaScript) and the packaging tool (for example electron-builder)
     ],
-    screenshot: '', // TODO: replace screenshots
-    liveUrl: '', // TODO: replace
-    githubUrl: '', // TODO: replace
+    tags: ['Desktop App', 'Productivity', 'Electron'],
+    summary:
+      'A Pomodoro timer for Windows, built with Electron.js and packaged as a one-click installer, so it installs and runs like any native desktop app.',
+    challenge:
+      'Focus-timer apps in the browser are easy to lose in a tab. I wanted a lightweight desktop app that stays on the machine, runs on its own and installs in a few clicks.', // TODO: replace with my real motivation if different
+    solution: [
+      // TODO: list the real features (for example custom durations, notifications, system tray, sounds, session history). Do not invent any.
+      'Built the desktop app with Electron.js, with a focused interface for running Pomodoro work and break cycles.',
+      // TODO: add specifics I actually built (main/renderer process communication, tray, notifications, auto-start)
+      'Handled desktop-specific behaviour inside the Electron environment.',
+      'Packaged the app as a Windows installer, so it can be installed and uninstalled like standard software.',
+    ],
+    results: [
+      'Installable Windows desktop app',
+      'Works offline as a standalone app',
+      // TODO: keep only the true ones; add real numbers if any (downloads, daily use)
+    ],
+    // TODO: confirm prefix if renaming screenshots in /public/projects/pomodoro/ to "pomodoro-*"
+    screenshot: pomodoroImages.cover ? pomodoroImages.cover.path : '',
+    coverImage: pomodoroImages.cover,
+    images: pomodoroImages.all,
+    galleryMode: 'all',
+    compactMedia: true,
+    links: [
+      { label: 'Download for Windows ↓', url: '' }, // TODO: add the installer URL (for example a GitHub Releases link). Hide the button until set.
+      { label: 'Source code ↗', url: '' }, // TODO: add the repo URL if it's public, or remove
+    ],
+    liveUrl: '',
+    githubUrl: '',
   },
 ];
