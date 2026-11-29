@@ -233,9 +233,9 @@ export function AboutSkillsExperience({ onOpenProject }: AboutSkillsExperiencePr
           </div>
 
           {matchingProjects.length > 0 && (
-            <div className="mt-12 p-6 bg-white border border-[#E8E8E8] flex flex-col md:flex-row md:items-center justify-between gap-4">
-              <div className="space-y-1">
-                <div className="text-[11px] font-sans text-[#F24E2B] uppercase tracking-[0.1em] font-semibold">
+            <div className="mt-12 p-5 sm:p-6 bg-white border border-[#E8E8E8] flex flex-col md:flex-row md:items-center justify-between gap-4 overflow-hidden">
+              <div className="space-y-1 min-w-0">
+                <div className="text-[11px] font-sans text-[#F24E2B] uppercase tracking-[0.1em] font-semibold break-words">
                   {selectedSkill}
                 </div>
                 <p className="text-sm text-[#6B6B6B]">
@@ -244,16 +244,18 @@ export function AboutSkillsExperience({ onOpenProject }: AboutSkillsExperiencePr
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2 min-w-0 max-w-full">
                 {matchingProjects.map((project) => (
                   <button
                     key={project.slug}
                     type="button"
                     onClick={() => onOpenProject(project)}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#E8E8E8] text-xs font-medium text-[#0A0A0A] hover:border-[#F24E2B] hover:text-[#F24E2B] transition-colors whitespace-nowrap"
+                    className="inline-flex items-center gap-1.5 max-w-full px-4 py-2 rounded-2xl sm:rounded-full border border-[#E8E8E8] text-xs font-medium text-[#0A0A0A] hover:border-[#F24E2B] hover:text-[#F24E2B] transition-colors text-left"
                   >
-                    <span>{project.title}</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
+                    <span className="min-w-0 break-words leading-snug">
+                      {project.title}
+                    </span>
+                    <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
                   </button>
                 ))}
               </div>
