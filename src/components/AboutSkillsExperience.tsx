@@ -400,16 +400,24 @@ export function AboutSkillsExperience({ onOpenProject }: AboutSkillsExperiencePr
           <div className="relative">
             <div
               aria-hidden="true"
-              className="hidden md:block absolute top-[10px] left-0 right-0 h-[1px] bg-[#0A0A0A]/15 z-0"
+              className="hidden md:block absolute top-[8px] left-0 right-0 h-[1px] bg-[#0A0A0A]/15 z-0"
             />
             <div className="grid grid-cols-1 md:grid-cols-4 gap-8 lg:gap-10 relative z-10">
-              {PROCESS_STEPS.map((step) => (
+              {PROCESS_STEPS.map((step, idx) => (
                 <div key={step.number} className="group flex flex-col">
-                  <div className="flex items-center gap-3 mb-6">
-                    <div className="w-[7px] h-[7px] bg-[#0A0A0A] group-hover:bg-[#F24E2B] transition-colors duration-300 ring-4 ring-[#fbf9f8]" />
-                    <span className="text-[11px] font-sans tracking-[0.1em] uppercase text-[#F24E2B] font-medium">
-                      {step.phase}
-                    </span>
+                  <div className="flex items-center mb-6">
+                    <div className="inline-flex items-center gap-3 bg-[#fbf9f8] pr-3">
+                      <div className="w-[7px] h-[7px] bg-[#0A0A0A] group-hover:bg-[#F24E2B] transition-colors duration-300 shrink-0" />
+                      <span className="text-[11px] leading-4 font-sans tracking-[0.1em] uppercase text-[#F24E2B] font-medium whitespace-nowrap">
+                        {step.phase}
+                      </span>
+                    </div>
+                    {idx === PROCESS_STEPS.length - 1 && (
+                      <div
+                        aria-hidden="true"
+                        className="hidden md:block flex-1 h-4 bg-[#fbf9f8]"
+                      />
+                    )}
                   </div>
 
                   <div

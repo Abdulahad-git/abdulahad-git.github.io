@@ -723,12 +723,15 @@ export function ProjectsSection({
                   (Boolean(selectedProject.links?.some((link) => Boolean(link.url))) ||
                     selectedProject.liveUrl ||
                     selectedProject.githubUrl) && (
-                    <div className="flex flex-wrap items-center gap-3">
+                    <div className="flex flex-wrap items-start gap-3">
                       {selectedProject.links && selectedProject.links.length > 0 ? (
                         selectedProject.links
                           .filter((link) => Boolean(link.url))
                           .map((link, linkIdx) => (
-                            <div key={link.url} className="flex items-center gap-2">
+                            <div
+                              key={`${link.label}-${link.url}`}
+                              className="flex flex-col items-start gap-1.5"
+                            >
                               <a
                                 href={link.url}
                                 target="_blank"
@@ -742,9 +745,17 @@ export function ProjectsSection({
                                 <span>{link.label}</span>
                               </a>
                               {link.note && (
-                                <span className="text-[11px] font-sans text-[#6B6B6B]">
+                                <span className="text-[11px] font-sans text-[#6B6B6B] leading-relaxed">
                                   {link.note}
                                 </span>
+                              )}
+                              {link.helperNote && (
+                                <p className="text-[11px] font-sans text-[#6B6B6B] leading-relaxed max-w-sm">
+                                  <span className="font-medium text-[#0A0A0A]">
+                                    Installing:
+                                  </span>{' '}
+                                  {link.helperNote}
+                                </p>
                               )}
                             </div>
                           ))

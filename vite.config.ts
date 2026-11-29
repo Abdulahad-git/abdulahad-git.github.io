@@ -62,7 +62,7 @@ const PROJECT_ALT_LABELS: Record<string, string> = {
   tentovision: 'TentoVision',
   'grs-ticketing': 'GRS Ticketing',
   'visa-medical': 'Drive-Thru Medical Test Platform',
-  pomodoro: 'Pomodoro Desktop App',
+  pomodoro: 'Warm Pomodoro',
 };
 
 function readImageDimensions(filePath: string): {width: number; height: number} {

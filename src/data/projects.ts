@@ -13,6 +13,7 @@ export interface ProjectLinkItem {
   label: string;
   url: string;
   note?: string;
+  helperNote?: string;
 }
 
 export interface ProjectItem {
@@ -243,7 +244,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     slug: 'pomodoro-desktop-app',
-    title: 'Pomodoro Desktop App',
+    title: 'Warm Pomodoro', // TODO: confirm this is the app's real name (the download file is called "Warm-Pomodoro-Setup.zip")
     year: '', // TODO: confirm
     role: 'Developer (designed and built solo)',
     stack: [
@@ -274,7 +275,13 @@ export const PROJECTS: ProjectItem[] = [
     galleryMode: 'all',
     compactMedia: true,
     links: [
-      { label: 'Download for Windows ↓', url: '' }, // TODO: add the installer URL (for example a GitHub Releases link). Hide the button until set.
+      {
+        label: 'Download for Windows ↓',
+        url: '', // TODO: add the installer URL (for example a GitHub Releases link). Hide the button until set.
+        note: 'Windows installer (.zip). Unzip, then run the setup file.',
+        helperNote:
+          "Windows may show a 'Windows protected your PC' warning because the app isn't code-signed. Choose More info, then Run anyway.", // TODO: remove this line if the installer is code-signed
+      },
       { label: 'Source code ↗', url: '' }, // TODO: add the repo URL if it's public, or remove
     ],
     liveUrl: '',
