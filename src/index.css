@@ -1,0 +1,203 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-orange: #F24E2B;
+  --color-brand-orangeHover: #D93E1D;
+  --color-brand-dark: #0A0A0A;
+  --color-brand-muted: #6B6B6B;
+  --color-brand-border: #E8E8E8;
+  --color-parchment: #fbf9f8;
+
+  --font-serif: "Newsreader", Georgia, serif;
+  --font-editorial: "Newsreader", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "Inter", ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  background-color: #fbf9f8;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: #0A0A0A;
+  background-color: #fbf9f8;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+.grayscale-filter {
+  filter: grayscale(100%) contrast(105%);
+}
+
+/* SVG Grain Overlay */
+.grain-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 99;
+  opacity: 0.045;
+}
+
+/* Custom Cursor Styles */
+@media (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button,
+  body.has-custom-cursor [role="button"] {
+    cursor: none;
+  }
+}
+
+.custom-cursor-dot,
+.custom-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  border-radius: 9999px;
+  z-index: 10000;
+  transform: translate(-50%, -50%);
+  will-change: transform, width, height, background-color, border-color;
+}
+
+.custom-cursor-dot {
+  width: 8px;
+  height: 8px;
+  background-color: #F24E2B;
+  transition: opacity 0.2s ease, transform 0.15s ease;
+}
+
+.custom-cursor-ring {
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(10, 10, 10, 0.45);
+  transition: width 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              height 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.25s ease,
+              background-color 0.25s ease;
+}
+
+.cursor-active .custom-cursor-ring {
+  width: 58px;
+  height: 58px;
+  background-color: rgba(242, 78, 43, 0.12);
+  border-color: #F24E2B;
+}
+
+.cursor-active .custom-cursor-dot {
+  transform: translate(-50%, -50%) scale(1.5);
+}
+
+.cursor-on-dark .custom-cursor-ring {
+  border-color: rgba(255, 255, 255, 0.65);
+}
+
+.cursor-on-dark .custom-cursor-dot {
+  background-color: #FFFFFF;
+}
+
+/* Button Roll Text Effect */
+.roll-text {
+  display: inline-flex;
+  flex-direction: column;
+  height: 1.25em;
+  line-height: 1.25em;
+  overflow: hidden;
+  vertical-align: middle;
+}
+
+.roll-text span {
+  display: inline-block;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-roll:hover .roll-text span {
+  transform: translateY(-100%);
+}
+
+/* Outlined Marquee Text */
+.stroke-marquee {
+  -webkit-text-stroke: 1px rgba(10, 10, 10, 0.28);
+  color: transparent;
+  transition: -webkit-text-stroke 0.3s ease, color 0.3s ease;
+}
+
+.stroke-marquee:hover {
+  color: #0A0A0A;
+  -webkit-text-stroke: 1px #0A0A0A;
+}
+
+/* Spin keyframe for circular badge */
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-slow-spin {
+  animation: slow-spin 18s linear infinite;
+}
+
+/* Mobile Menu Initial & Tactile Press States */
+.mobile-menu-backdrop-init {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.mobile-menu-panel-init {
+  visibility: hidden;
+  clip-path: inset(0% 0% 100% 0%);
+}
+
+.mobile-nav-link-inner {
+  transition: transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1), color 150ms ease;
+}
+
+.mobile-nav-link[data-active="true"] .mobile-nav-link-inner {
+  transform: translateX(14px);
+}
+
+.mobile-nav-link:active .mobile-nav-link-inner,
+.mobile-nav-link[data-pressed="true"] .mobile-nav-link-inner {
+  transform: translateX(6px);
+  color: #F24E2B;
+  transition: transform 60ms ease-out, color 0ms linear;
+}
+
+.mobile-nav-link[data-active="true"]:active .mobile-nav-link-inner,
+.mobile-nav-link[data-active="true"][data-pressed="true"] .mobile-nav-link-inner {
+  transform: translateX(20px);
+}
+
+.mobile-nav-link[data-flashing="true"] .mobile-nav-link-inner {
+  color: #F24E2B;
+}
+
+/* Accessible reduced-motion fallback */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .custom-cursor-dot,
+  .custom-cursor-ring {
+    display: none !important;
+  }
+}
