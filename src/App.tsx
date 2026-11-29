@@ -53,7 +53,10 @@ export default function App() {
     };
   }, []);
 
-  const handleMobileMenuScrollLock = useCallback((locked: boolean) => {
+  const [mobileMenuLocked, setMobileMenuLocked] = useState(false);
+
+  useEffect(() => {
+    const locked = mobileMenuLocked || selectedProject !== null;
     if (locked) {
       lenisRef.current?.stop();
       document.body.style.overflow = 'hidden';
@@ -61,6 +64,10 @@ export default function App() {
       document.body.style.overflow = '';
       lenisRef.current?.start();
     }
+  }, [mobileMenuLocked, selectedProject]);
+
+  const handleMobileMenuScrollLock = useCallback((locked: boolean) => {
+    setMobileMenuLocked(locked);
   }, []);
 
   const handleNavigate = useCallback((targetId: string) => {

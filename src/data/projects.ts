@@ -1,63 +1,186 @@
+import projectImagesManifest from 'virtual:project-images';
+
+export interface GeneratedProjectImage {
+  path: string;
+  filename: string;
+  caption: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
+export interface ProjectLinkItem {
+  label: string;
+  url: string;
+  note?: string;
+}
+
 export interface ProjectItem {
   slug: string;
   title: string;
   year: string;
   role: string;
+  client?: string;
   stack: string[];
   tags: string[];
   summary: string;
   challenge: string;
-  solution: string;
+  solution: string | string[];
   results: string[];
-  screenshot: string; // TODO: replace screenshots
-  liveUrl: string; // TODO: replace live project URL if public
-  githubUrl: string; // TODO: replace GitHub repository URL if public
+  screenshot: string;
+  coverImage?: GeneratedProjectImage | null;
+  images?: GeneratedProjectImage[];
+  galleryMode?: 'all' | 'remaining';
+  links?: ProjectLinkItem[];
+  liveUrl: string;
+  requiresLogin?: boolean;
+  liveNote?: string;
+  githubUrl: string;
 }
+
+const crmImages = projectImagesManifest['sieora-crm'] ?? {
+  cover: null,
+  gallery: [],
+  all: [],
+};
+
+const tentoImages = projectImagesManifest['tentovision'] ?? {
+  cover: null,
+  gallery: [],
+  all: [],
+};
+
+const grsImages = projectImagesManifest['grs-ticketing'] ?? {
+  cover: null,
+  gallery: [],
+  all: [],
+};
 
 export const PROJECTS: ProjectItem[] = [
   {
-    slug: 'tentovision-subscription-platform',
-    title: 'TentoVision Subscription Platform',
-    year: '2024–Present',
-    role: 'Full Stack Engineer',
-    stack: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Socket.IO'],
-    tags: ['SaaS', 'Subscriptions', 'Real-time'],
+    slug: 'sieora-crm-leads-manager',
+    title: 'CRM Leads Management Platform',
+    year: '2025–Present', // TODO: confirm (2025–Present?)
+    role: 'Full Stack Engineer (built end to end)',
+    client: 'Sieora (internal tool)',
+    stack: [
+      'Claude API',
+      'Google Workspace API',
+      // TODO: confirm and add the front end, back end and database used (for example React.js, Node.js, Express.js, MongoDB)
+    ],
+    tags: ['CRM', 'AI Automation', 'Internal Tool'],
     summary:
-      'A multi-step subscription platform for configuring site and camera monitoring plans, with a live analytics dashboard.',
+      "An internal CRM that manages sales leads end to end and uses Claude to qualify leads and write follow-up emails automatically, plus an AI assistant that answers questions from the company's own data.",
     challenge:
-      'Subscription options such as site and camera selection, storage plans, billing cycles and hardware had to be priced consistently, while onboarding, shipping, coupons and payments worked as one smooth flow.',
-    solution:
-      'Built the multi-step flow, and moved pricing and business logic to backend APIs so server-side calculations are authoritative. Added a real-time dashboard with React.js and Socket.IO to monitor application and video-analytics data.',
+      'Sales leads arriving from different service enquiries needed consistent, timely follow-up, and the team needed quick answers from CRM data without building reports by hand.',
+    solution: [
+      'Built the whole application end to end: the lead management interface, the backend and the data layer.',
+      'Created an automated leads pipeline powered by Claude. Based on the service a lead enquired about, it asks the lead relevant questions, writes the email, and sends it automatically on behalf of the user the lead is assigned to, using the Google Workspace API.',
+      'Built an AI chatbot that takes any question from the user and answers using data from the CRM database. It can show charts and graphs, and generate Excel files.',
+    ],
     results: [
-      'Single source of truth for pricing',
+      "Automated, personalised lead follow-up sent from the assigned user's own account",
+      'Natural-language questions answered from live CRM data, with charts and Excel export',
+      'Built and shipped end to end as a solo engineer',
+      // TODO: add real numbers if I have them (leads handled, time saved, adoption)
+    ],
+    screenshot: crmImages.cover ? crmImages.cover.path : '',
+    coverImage: crmImages.cover,
+    images: crmImages.all,
+    galleryMode: 'remaining',
+    liveUrl: 'https://leadsmanager.sieora.in/',
+    requiresLogin: true, // TODO: set to false if login is not required publicly
+    liveNote: 'Login required', // TODO: update or clear if login note changes
+    githubUrl: '', // Private company repository — hidden
+  },
+  {
+    slug: 'tentovision-subscription-platform',
+    title: 'TentoVision Super Admin & Subscription Platform',
+    year: '2024–Present', // TODO: confirm
+    role: 'Full Stack Engineer (built the Super Admin app end to end; delivered the complete Phase 1 scope)',
+    client: 'Sieora',
+    stack: [
+      'React.js',
+      'Node.js',
+      'Express.js',
+      'MongoDB',
+      'Socket.IO',
+      // TODO: confirm anything to add or remove for the Super Admin app
+    ],
+    tags: ['SaaS', 'Admin Platform', 'Subscriptions'],
+    summary:
+      "The Super Admin platform behind TentoVision's subscription business, used to manage clients, plans, subscriptions, invoicing and licenses, plus the customer-facing multi-step subscription flow.",
+    challenge:
+      'TentoVision needed one control centre to run its subscription business: onboarding clients, defining plans, billing them, and issuing and tracking licenses. Pricing and business rules also had to be consistent across site, camera, storage, billing-cycle and hardware options.',
+    solution: [
+      'Built the Super Admin web app end to end, covering client management, plans, subscriptions, invoicing and license management. I delivered the full Phase 1 scope.',
+      'Developed the customer-facing subscription flow: multi-step onboarding, dynamic pricing, account creation, shipping, coupons and payments, trial and grace periods, and subscription reactivation.',
+      'Moved pricing and business logic from the frontend to backend APIs so server-side calculations are the single source of truth, and added a real-time dashboard with Socket.IO to monitor application and video-analytics data.',
+    ],
+    results: [
+      'One control centre for clients, plans, subscriptions, invoices and licenses',
+      'Server-side pricing as the single source of truth',
       'Complete flow from plan selection to subscription activation',
       'Live monitoring dashboard',
+      // TODO: add real numbers if I have them (clients managed, invoices generated, time saved)
     ],
-    screenshot: '', // TODO: replace screenshots
-    liveUrl: '', // TODO: replace
-    githubUrl: '', // TODO: replace
+    // TODO: confirm prefix if renaming screenshots in /public/projects/tentovision/ to "tento-*"
+    screenshot: tentoImages.cover ? tentoImages.cover.path : '',
+    coverImage: tentoImages.cover,
+    images: tentoImages.all,
+    galleryMode: 'all',
+    links: [
+      { label: 'TentoVision website ↗', url: 'https://tentovision.com/' },
+      {
+        label: 'Super Admin app ↗',
+        url: 'https://superadmin.tentovision.com/',
+        note: 'Login required', // TODO: remove the note if the app is publicly viewable
+      },
+    ],
+    liveUrl: 'https://tentovision.com/',
+    githubUrl: '', // Private company repository — hidden
   },
   {
     slug: 'grs-park-ticket-booking',
-    title: 'GRS Park Ticket Booking Platform',
-    year: '2024',
-    role: 'Full Stack Engineer',
-    stack: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Razorpay'],
-    tags: ['Booking', 'Payments', 'Admin'],
-    summary:
-      'An online ticket-booking portal with an admin dashboard for managing park operations.',
-    challenge:
-      'Visitors needed to book tickets online with accurate availability and pricing, while staff needed one place to manage schedules and operations.',
-    solution:
-      'Built the booking workflows and integrated Razorpay for online payments, connecting the frontend to REST APIs. Designed MongoDB data models and APIs for bookings, customers, tickets and admin operations, with validation and error handling.',
-    results: [
-      'Online payments with Razorpay',
-      'Admin dashboard for tickets, pricing and schedules',
-      'Validated booking APIs',
+    title: 'GRS Ticketing Platform',
+    year: '2024', // TODO: confirm
+    role: 'Full Stack Engineer (backend, booking app, admin app and deployment, built end to end)',
+    stack: [
+      'React.js',
+      'Node.js',
+      'Express.js',
+      'MongoDB',
+      'Razorpay',
+      // TODO: confirm and add anything else used for webhooks, email and deployment
     ],
-    screenshot: '', // TODO: replace screenshots
-    liveUrl: '', // TODO: replace
-    githubUrl: '', // TODO: replace
+    tags: ['Ticketing', 'Payments', 'Admin Platform'],
+    summary:
+      "An end-to-end ticketing platform for parks: a customer booking app, an admin app to run park operations, and the backend that powers payments, notifications and integration with the client's own systems.",
+    challenge:
+      "Parks needed to sell tickets online with accurate availability, pricing and offers, while staff needed one place to manage parks, holidays, food and beverage add-ons and bookings, and the client's own server needed to stay in sync with every booking.",
+    solution: [
+      'Built the backend end to end: REST APIs and MongoDB data models for parks, offers, tickets, bookings, holidays, and food and beverage items, with validation and error handling.',
+      'Built the customer-facing booking app with the full booking flow connected to the REST APIs and Razorpay online payments.',
+      'Built the admin app to manage parks, offers, tickets, bookings, holidays, and food and beverages.',
+      "Implemented email notifications and webhooks that push booking events to the client's server, and handled the deployment of the whole application.",
+    ],
+    results: [
+      'Online ticket booking with Razorpay payments',
+      'One admin app for parks, offers, tickets, bookings, holidays and food & beverages',
+      "Webhooks keep the client's server in sync with bookings",
+      'Built, deployed and delivered end to end',
+      // TODO: add real numbers if I have them (bookings processed, parks onboarded)
+    ],
+    // TODO: confirm prefix if renaming screenshots in /public/projects/grs-ticketing/ to "grs-*"
+    screenshot: grsImages.cover ? grsImages.cover.path : '',
+    coverImage: grsImages.cover,
+    images: grsImages.all,
+    galleryMode: 'all',
+    links: [
+      { label: 'Booking site ↗', url: 'https://tickets.grsfantasypark.com/' },
+    ],
+    liveUrl: 'https://tickets.grsfantasypark.com/',
+    githubUrl: '', // Private repository — hidden
   },
   {
     slug: 'jewellery-manufacturing-billing-system',

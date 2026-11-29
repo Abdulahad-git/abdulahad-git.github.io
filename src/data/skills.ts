@@ -51,6 +51,10 @@ export const SKILL_GROUPS: SkillGroup[] = [
     ],
   },
   {
+    category: 'AI & Integrations',
+    items: ['Claude API', 'Google Workspace API'],
+  },
+  {
     category: 'Core Engineering',
     items: ['Data Structures & Algorithms', 'System Design', 'OOP', 'Debugging'],
   },

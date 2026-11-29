@@ -311,6 +311,9 @@ export function HeroSection({ introReady, onNavigate }: HeroSectionProps) {
               <div className="mt-2.5 text-[10px] sm:text-[11px] font-medium tracking-[0.08em] sm:tracking-[0.1em] uppercase text-[#6B6B6B]">
                 {SITE.stats.domainsLabel}
               </div>
+              <div className="mt-1 text-[10px] sm:text-[11px] text-[#6B6B6B]/85 leading-snug">
+                {SITE.stats.domainsDescription}
+              </div>
             </div>
           </div>
 

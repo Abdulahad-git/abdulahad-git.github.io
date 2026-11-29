@@ -29,6 +29,6 @@ export const ARCHIVE_ITEMS: ArchiveItem[] = PROJECTS.map((project) => ({
   title: project.title,
   stack: project.stack.join(' · '),
   projectSlug: project.slug,
-  url: project.liveUrl || project.githubUrl || undefined,
+  url: project.links?.[0]?.url || project.liveUrl || project.githubUrl || undefined,
   summary: project.summary,
 }));

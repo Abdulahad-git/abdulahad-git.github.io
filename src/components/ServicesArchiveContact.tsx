@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Check, Copy, X } from 'lucide-react';
 import { SITE, ServiceItem } from '../data/site';
 import { ARCHIVE_ITEMS, ArchiveItem } from '../data/archive';
@@ -632,53 +633,57 @@ export function ServicesArchiveContact({
         </div>
       </footer>
 
-      {/* Archive Fallback Detail Modal */}
-      {selectedArchive && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="archive-modal-title"
-          onClick={() => setSelectedArchive(null)}
-          className="fixed inset-0 z-[100] bg-[#0A0A0A]/75 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8"
-        >
+      {/* Archive Fallback Detail Modal (Portaled above all sections) */}
+      {selectedArchive &&
+        typeof document !== 'undefined' &&
+        createPortal(
           <div
-            onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-xl bg-[#fbf9f8] text-[#0A0A0A] border border-[#E8E8E8] overflow-hidden"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="archive-modal-title"
+            data-lenis-prevent
+            onClick={() => setSelectedArchive(null)}
+            className="fixed inset-0 z-[1000] bg-[#0A0A0A]/75 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8"
           >
-            <div className="flex items-start justify-between gap-4 px-6 sm:px-8 pt-7 pb-5 border-b border-[#E8E8E8]">
-              <div>
-                <div className="text-[11px] font-sans text-[#F24E2B] uppercase tracking-[0.1em] mb-1 tabular-nums">
-                  Project · {selectedArchive.year}
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-xl bg-[#fbf9f8] text-[#0A0A0A] border border-[#E8E8E8] rounded-sm overflow-hidden"
+            >
+              <div className="flex items-start justify-between gap-4 px-6 sm:px-8 pt-7 pb-5 border-b border-[#E8E8E8]">
+                <div>
+                  <div className="text-[11px] font-sans text-[#F24E2B] uppercase tracking-[0.1em] mb-1 tabular-nums">
+                    Project · {selectedArchive.year}
+                  </div>
+                  <h3
+                    id="archive-modal-title"
+                    className="font-editorial text-2xl sm:text-3xl font-normal text-[#0A0A0A]"
+                  >
+                    {selectedArchive.title}
+                  </h3>
                 </div>
-                <h3
-                  id="archive-modal-title"
-                  className="font-editorial text-2xl sm:text-3xl font-normal text-[#0A0A0A]"
+                <button
+                  type="button"
+                  aria-label="Close project details"
+                  onClick={() => setSelectedArchive(null)}
+                  className="w-10 h-10 rounded-full border border-[#E8E8E8] bg-white flex items-center justify-center hover:border-[#F24E2B] hover:text-[#F24E2B] transition-colors shrink-0"
                 >
-                  {selectedArchive.title}
-                </h3>
+                  <X className="w-4 h-4" />
+                </button>
               </div>
-              <button
-                type="button"
-                aria-label="Close project details"
-                onClick={() => setSelectedArchive(null)}
-                className="w-10 h-10 rounded-full border border-[#E8E8E8] bg-white flex items-center justify-center hover:border-[#F24E2B] hover:text-[#F24E2B] transition-colors shrink-0"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
 
-            <div className="p-6 sm:p-8 space-y-5 text-sm">
-              <p className="text-base text-[#0A0A0A] leading-relaxed">
-                {selectedArchive.summary}
-              </p>
+              <div className="p-6 sm:p-8 space-y-5 text-sm">
+                <p className="text-base text-[#0A0A0A] leading-relaxed">
+                  {selectedArchive.summary}
+                </p>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-2 text-xs font-sans text-[#6B6B6B]">
-                <span>{selectedArchive.stack}</span>
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-2 text-xs font-sans text-[#6B6B6B]">
+                  <span>{selectedArchive.stack}</span>
+                </div>
               </div>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body,
+        )}
     </>
   );
 }

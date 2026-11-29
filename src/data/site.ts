@@ -49,12 +49,15 @@ export const SITE = {
       'AWS',
       'Electron.js',
       'Razorpay',
+      'Claude API',
+      'Google Workspace API',
     ],
   },
   stats: {
     yearsValue: '2.5+',
-    domainsCount: 5,
+    domainsCount: 6,
     domainsLabel: 'Domains shipped',
+    domainsDescription: 'Incl. CRM & AI automation',
     yearsLabel: 'Years in production',
     featuredLabel: 'Featured products',
   },
@@ -63,7 +66,7 @@ export const SITE = {
       'I build the whole product, from the interface people click to the server that decides what they pay.',
     paragraphs: [
       "I'm a full-stack engineer with 2.5+ years of production experience across React.js, Node.js, Express.js and MongoDB. I've worked on subscription platforms, ticket-booking portals, billing systems for a retail business and real-time monitoring dashboards.",
-      "I like moving business logic to where it belongs, such as server-side pricing, validation and clean REST APIs, then deploying it reliably with Docker, Nginx and AWS. Outside of work, I'm pursuing my MCA to deepen my computer science foundations.",
+      "I like moving business logic to where it belongs—from server-side pricing and validation to AI-powered automation and clean REST APIs—then deploying it reliably with Docker, Nginx and AWS. Outside of work, I'm pursuing my MCA to deepen my computer science foundations.",
     ],
     facts: {
       experience: '2.5+ years',
@@ -82,7 +85,7 @@ export const SITE = {
       number: '01',
       title: 'Web Applications',
       description:
-        'React and Next.js front ends with Node.js and Express back ends and MongoDB, built end to end.',
+        'React and Next.js front ends with Node.js and Express back ends and MongoDB, built end to end—including CRM platforms and AI-powered workflows with Claude and Google Workspace integrations.',
       icon: 'code',
     },
     {
