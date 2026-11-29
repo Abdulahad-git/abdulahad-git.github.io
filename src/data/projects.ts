@@ -52,6 +52,8 @@ const visaMedicalImages = projectImagesManifest['visa-medical'] ?? {
   all: [],
 };
 
+const visaMedicalCover = visaMedicalImages.all[1] ?? visaMedicalImages.cover;
+
 const tentoImages = projectImagesManifest['tentovision'] ?? {
   cover: null,
   gallery: [],
@@ -134,8 +136,8 @@ export const PROJECTS: ProjectItem[] = [
       // TODO: add real numbers if I have them (daily bookings, processing time)
     ],
     // TODO: confirm prefix if renaming screenshots in /public/projects/visa-medical/ to "visa-*"
-    screenshot: visaMedicalImages.cover ? visaMedicalImages.cover.path : '',
-    coverImage: visaMedicalImages.cover,
+    screenshot: visaMedicalCover ? visaMedicalCover.path : '',
+    coverImage: visaMedicalCover,
     images: visaMedicalImages.all,
     galleryMode: 'all',
     liveUrl: '',
