@@ -12,7 +12,7 @@ const FILTER_TAGS = [
   'All',
   'CRM',
   'AI Automation',
-  'Healthcare',
+  // 'Healthcare', // Hidden while Drive-Thru project is commented out
   'Subscriptions',
   'Payments',
   'Desktop app',
@@ -444,7 +444,7 @@ export function ProjectsSection({
 
           <p className="text-sm text-[#6B6B6B] max-w-xs mt-4 md:mt-0 font-sans leading-relaxed">
             Production web and desktop applications spanning AI-assisted CRM,
-            subscriptions, ticketing, healthcare &amp; medical services and desktop productivity tools.
+            subscriptions, ticketing and desktop productivity tools.
           </p>
         </div>
 

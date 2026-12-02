@@ -48,6 +48,7 @@ const crmImages = projectImagesManifest['sieora-crm'] ?? {
   all: [],
 };
 
+/* Hidden for now: Drive-Thru Visa Medical Test Platform
 const visaMedicalImages = projectImagesManifest['visa-medical'] ?? {
   cover: null,
   gallery: [],
@@ -55,6 +56,7 @@ const visaMedicalImages = projectImagesManifest['visa-medical'] ?? {
 };
 
 const visaMedicalCover = visaMedicalImages.all[1] ?? visaMedicalImages.cover;
+*/
 
 const tentoImages = projectImagesManifest['tentovision'] ?? {
   cover: null,
@@ -111,6 +113,7 @@ export const PROJECTS: ProjectItem[] = [
     liveNote: 'Login required', // TODO: update or clear if login note changes
     githubUrl: '', // Private company repository — hidden
   },
+  /* Hidden for now: Drive-Thru Visa Medical Test Platform
   {
     slug: 'drive-thru-visa-medical-test',
     title: 'Drive-Thru Visa Medical Test Platform',
@@ -153,6 +156,7 @@ export const PROJECTS: ProjectItem[] = [
     confidential: true,
     confidentialNote: "Confidential project. Production access and links can't be shared.",
   },
+  */
   {
     slug: 'tentovision-subscription-platform',
     title: 'TentoVision Super Admin & Subscription Platform',
